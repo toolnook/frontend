@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug in DocForge
+about: Report a bug in Toolnook Frontend
 title: "[BUG] "
 labels: bug
 ---
@@ -26,7 +26,7 @@ What actually happened.
 
 ## Environment
 
-- DocForge version: `./docforge version`
+- Commit:
 - Go version:
 - OS:
 - Source file (if relevant):

@@ -1,38 +1,37 @@
 ![Toolnook](docs/assets/toolnook-logo.svg)
 
-# Toolnook Frontend (AssetScope)
+# Toolnook Frontend
 
-**The issuer dashboard for AssetScope.** Upload normalized on-chain, ledger, and reserve snapshots and review the comparison report in one browser workflow.
+**The AssetScope dashboard, for people who issue assets on Stellar.** Upload a bank statement and see which mints and burns do not match it.
 
-[Read the beginner-friendly guide](https://toolnook.github.io/frontend/) · [Browse all Toolnook projects](https://github.com/toolnook)
+| Page | What it shows |
+| --- | --- |
+| **Mints and burns** (`/issuance.html`) | Reads the asset's mints and burns from the network and pairs each one with a line of the statement: mints with no deposit, deposits used twice, money that arrived and was never minted. You can download the report. |
+| **Balances** (`/`) | Compares three snapshots of one asset: on-chain, booked liabilities and reserves. |
 
-## Run the dashboard
+The pages only display results. The checks are in [toolnook/contracts](https://github.com/toolnook/contracts), with the Soroban contract that prevents these problems, and requests go through [toolnook/backend](https://github.com/toolnook/backend).
 
-You need Go 1.23 or newer. The dashboard is served locally and calls the Backend gateway at the same origin:
+## Run it
+
+The dashboard needs the other two services. [Backend](https://github.com/toolnook/backend#run-assetscope) lists the three commands, and has one that starts everything with sample data.
+
+To work on the pages alone, you need Go 1.23 or newer:
 
 ```bash
-go run ./cmd/assetscope --addr 127.0.0.1:8090
+go run ./cmd/assetscope   # http://127.0.0.1:8090
 ```
 
-For a complete local setup, including the Contracts API and Backend gateway, follow the [integrated setup guide](https://github.com/toolnook/backend#run-the-integrated-assetscope-app-locally). Open `http://127.0.0.1:8080` through the gateway.
+The files are plain HTML, CSS and JavaScript in [`internal/assetscope/web`](internal/assetscope/web), with no build step, and are embedded in the program.
 
-The form accepts three CSV snapshots with columns `asset_code,asset_issuer,amount_in_issued_asset_units,as_of,source_ref`. Amounts must already be valued in the issued asset's units. The dashboard sends those files to the Contracts API through the Backend gateway.
+## DocForge
 
-## Legacy DocForge utility
-
-The original Soroban documentation generator remains available in `cmd/docforge` while AssetScope becomes the primary product. It scans annotated source and generates static contract documentation:
+This repository also has DocForge, which turns annotated Soroban, TypeScript or Python source into a searchable static site:
 
 ```bash
-go run ./cmd/docforge scan -dir /path/to/your-contract
 go run ./cmd/docforge build -dir /path/to/your-contract -o ./generated-docs -name MyContract
 go run ./cmd/docforge serve -d ./generated-docs
 ```
 
-## Explore and contribute
+## Contribute
 
-- [Project guide and annotation examples](https://toolnook.github.io/frontend/)
-- [Source code](https://github.com/toolnook/frontend)
-- [Report a problem](https://github.com/toolnook/frontend/issues)
-- [Contribution guide](CONTRIBUTING.md)
-
-Run the test suite with `go test ./...`. This project is open source under the [MIT License](LICENSE).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Run the tests with `go test ./...`. [MIT License](LICENSE)

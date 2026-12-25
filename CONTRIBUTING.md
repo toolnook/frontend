@@ -1,13 +1,13 @@
-# Contributing to DocForge
+# Contributing to Toolnook Frontend
 
-Thanks for your interest in improving DocForge! This guide covers the development workflow.
+Thanks for your interest in improving Toolnook Frontend! This guide covers the development workflow.
 
 ## Getting started
 
 ```bash
 git clone https://github.com/toolnook/frontend.git
 cd frontend
-go build -o docforge ./cmd/docforge
+go run ./cmd/assetscope   # the dashboard, on http://127.0.0.1:8090
 go test ./... -v
 ```
 
@@ -47,7 +47,13 @@ go test ./... -v
 - Test names should start with `Test` and describe the behaviour.
 - Use `t.TempDir()` for file-based tests.
 
-## Adding a new language parser
+## Changing the dashboard
+
+- Pages are plain HTML, CSS and JavaScript in `internal/assetscope/web`. Restart the program to see a change, because the files are embedded.
+- Write text from the API with `textContent`, never as HTML: references and memos are free text that anyone can send. A test checks this.
+- Try each page with the keyboard only, and at a width of 360 px.
+
+## Adding a language parser to DocForge
 
 1. Create a new file in `internal/parser/` (e.g. `rust.go`).
 2. Implement the `LanguageParser` interface:
@@ -61,7 +67,7 @@ go test ./... -v
 
 - Use the bug report template for bugs.
 - Use the feature request template for new features.
-- Include the DocForge version, Go version, and a minimal reproduction case.
+- Include the commit you are on, the Go version, and a minimal reproduction case.
 
 ## Pull request checklist
 
