@@ -1,6 +1,14 @@
 # Changelog
 
-All notable changes to DocForge are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
+All notable changes to Toolnook Frontend are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Mints and burns page: pairs an asset's issuance with a bank statement and lets you download the report
+
+### Changed
+- Both pages share one stylesheet and a navigation bar
 
 ## [0.1.0] — 2026-11-03
 

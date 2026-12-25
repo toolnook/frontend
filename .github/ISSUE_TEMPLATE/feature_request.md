@@ -1,13 +1,13 @@
 ---
 name: Feature Request
-about: Suggest a new feature for DocForge
+about: Suggest a new feature for Toolnook Frontend
 title: "[FEATURE] "
 labels: enhancement
 ---
 
 ## Is your feature request related to a problem?
 
-A clear description of the problem. (e.g. "I'm frustrated when DocForge can't [...]")
+A clear description of the problem. (e.g. "I'm frustrated when Toolnook Frontend can't [...]")
 
 ## Proposed solution
 
