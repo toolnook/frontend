@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AssetScope · Mints and burns</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <strong>AssetScope</strong><span>Books and network, side by side</span>
+    <nav aria-label="Checks"><a href="/issuance.html" aria-current="page">Mints and burns</a><a href="/">Balances</a></nav>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Match mints to the bank</h1>
+      <p>Every unit of an asset you issue should trace back to money that arrived, and every unit you destroy to money you paid out. Upload the statement and see what does not pair up.</p>
+    </section>
+    <form id="issuance-form">
+      <h2>Asset</h2>
+      <div class="grid">
+        <label>Asset code
+          <input name="asset_code" type="text" required maxlength="12" pattern="[A-Za-z0-9]{1,12}" placeholder="NGNT">
+        </label>
+        <label>Network
+          <select name="network">
+            <option value="testnet">Testnet</option>
+            <option value="public">Public network</option>
+          </select>
+        </label>
+        <label>Issuer public key
+          <input name="asset_issuer" type="text" required pattern="G[A-Z2-7]{55}" placeholder="G..." title="A public key: G and 55 more characters">
+          <span class="hint">Never paste a secret key (S...).</span>
+        </label>
+        <label>Issuance gate contract
+          <input name="contract_id" type="text" pattern="C[A-Z2-7]{55}" placeholder="C..." title="A contract address: C and 55 more characters">
+          <span class="hint">Leave blank if you mint with ordinary payments.</span>
+        </label>
+        <label>Reference salt
+          <input name="salt" type="password" autocomplete="off">
+          <span class="hint">Only if you hashed your bank references with one.</span>
+        </label>
+        <label>Bank statement CSV
+          <input name="bank_csv" type="file" accept=".csv,text/csv" required>
+          <span class="hint">Columns: reference, direction (in or out), amount, booked_on.</span>
+        </label>
+      </div>
+      <button type="submit">Check mints and burns</button>
+    </form>
+    <section id="result" class="result" aria-live="polite" tabindex="-1" hidden></section>
+  </main>
+  <script type="module" src="/issuance.js"></script>
+</body>
+</html>
